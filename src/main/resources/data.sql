@@ -1,0 +1,55 @@
+-- Insertion des statistiques
+INSERT INTO stat (label, value, icon) VALUES ('+100 entreprises accompagnées', '100+', 'fas fa-building');
+INSERT INTO stat (label, value, icon) VALUES ('+50 projets financés', '50+', 'fas fa-project-diagram');
+INSERT INTO stat (label, value, icon) VALUES ('+100 sous secteurs couverts', '100+', 'fas fa-th-large');
+INSERT INTO stat (label, value, icon) VALUES ('+100 missions réalisées', '100+', 'fas fa-tasks');
+
+-- Insertion des expertises
+INSERT INTO service (title, description, icon) VALUES ('Investissements Stratégiques', 'Nous injectons des fonds propres pour soutenir votre croissance et renforcer votre structure financière.', 'fas fa-chart-line');
+INSERT INTO service (title, description, icon) VALUES ('Ingénierie financière', 'Conseils experts pour optimiser votre structure de capital et faciliter vos levées de fonds.', 'fas fa-calculator');
+INSERT INTO service (title, description, icon) VALUES ('Gouvernance & Performance', 'Accompagnement dans la définition et l''exécution de votre vision à long terme.', 'fas fa-lightbulb');
+INSERT INTO service (title, description, icon) VALUES ('Digitalisation & Influence', 'Renforcement de vos capacités opérationnelles et managériales pour une excellence durable.', 'fas fa-tools');
+
+-- Insertion des secteurs
+INSERT INTO secteur (name, image_url) VALUES ('Énergie', 'assets/energie.jpg');
+INSERT INTO secteur (name, image_url) VALUES ('Industrie', 'assets/industrie.jpg');
+INSERT INTO secteur (name, image_url) VALUES ('Services', 'assets/services.jpg');
+
+-- Insertion des entreprises
+-- SERVICES
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('KAPI CONSULT', 'Services', 'Cabinet spécialisé dans le conseil stratégique et l’assistance technique.', 'assets/images/partners/kapiconsult.png');
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('DIWA PRODUCTS', 'Services', 'Entreprise spécialisée dans la restauration rapide et les produits locaux.', 'assets/images/partners/bonici.png');
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('DIWA HOSPITALITY', 'Services', 'Groupe dédié au développement hôtelier et touristique moderne.', 'assets/images/partners/hospitality.png');
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('JCEMGROUP TOGO', 'Services', 'Expert en béton prêt à l’emploi et solutions BTP modernes.', 'assets/images/partners/jcem.png');
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('@TOGO', 'Services', 'Entreprise innovante spécialisée dans les solutions digitales et la fintech.', 'assets/images/partners/attogo.png');
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('DABA', 'Services', 'Entreprise agro-industrielle spécialisée dans la transformation de produits d’élevage.', 'assets/images/partners/daba.png');
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('DIWA INTERNATIONAL', 'Services', 'Spécialiste des équipements automobiles et industriels.', 'assets/images/partners/diwa-indus.png');
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('TRFS', 'Services', 'Référence dans le transport routier et la logistique au Togo.', 'assets/images/partners/zih.png');
+
+-- INDUSTRIE
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('DIWA INDUSTRIES', 'Industrie', 'Spécialiste de l’emballage industriel et du stockage énergétique.', 'assets/images/partners/diwa-indus.png');
+
+-- ÉNERGIE
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('ZIH — ZENER International Holding', 'Énergie', 'Holding énergie du Groupe ZENER spécialisée dans les investissements, infrastructures de stockage, transport de combustible et solutions énergétiques diversifiées.', 'assets/images/partners/zih.png');
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('ZENER TOGO SA', 'Énergie', 'Filiale spécialisée dans l’importation, le stockage et la distribution des produits pétroliers, GPL, lubrifiants et accessoires du gaz.', 'assets/images/partners/zih.png');
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('POWER LINK SOLUTIONS SA', 'Énergie', 'Entreprise spécialisée dans le trading, le stockage et les infrastructures de gaz butane avec dépôt gazier en zone portuaire.', 'assets/images/partners/pls.png');
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('POWER & GAS STORAGE SA', 'Énergie', 'Entreprise spécialisée dans le stockage de propane, terminaux gaziers et solutions énergétiques destinées au secteur industriel.', 'assets/images/partners/pgs.png');
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('DIWA INDUSTRIES SA', 'Énergie', 'Filiale spécialisée dans la production et commercialisation d’emballages et contenants métalliques certifiée ISO 9001/2025.', 'assets/images/partners/diwa-indus.png');
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('BLUEN SA', 'Énergie', 'Filiale de développement de solutions d’énergies renouvelables, solutions solaires et transition énergétique.', 'assets/images/partners/bluen.png');
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('ZENER BENIN SA', 'Énergie', 'Filiale créée en 2023 spécialisée dans la distribution de produits pétroliers, GPL et développement énergétique au Bénin.', 'assets/images/partners/zih.png');
+INSERT INTO entreprise (name, secteur, description, logo_url) VALUES ('ZEN GRUPO LDA', 'Énergie', 'Acteur dominant du secteur pétrolier et gazier en Guinée-Bissau spécialisé dans le stockage et la distribution énergétique.', 'assets/images/partners/zih.png');
+
+-- Insertion des projets
+INSERT INTO projet (title, description, image_url) VALUES ('Centrale Solaire Blitta', 'Financement et conseil stratégique pour l''extension de la centrale.', 'assets/projet1.jpg');
+INSERT INTO projet (title, description, image_url) VALUES ('Complexe Industriel Kara', 'Assistance technique pour la mise en place d''une unité de transformation.', 'assets/projet2.jpg');
+INSERT INTO projet (title, description, image_url) VALUES ('Pont de l''Émergence', 'Ingénierie financière pour un projet d''infrastructure majeure.', 'assets/projet3.jpg');
+
+-- Insertion de l'utilisateur admin par défaut (password: admin123)
+-- Le mot de passe est BCrypté pour "admin123"
+INSERT INTO users (email, password, role)
+SELECT 'admin@oseor.tg',
+       '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.TVuHOnu',
+       'ADMIN'
+WHERE NOT EXISTS (
+    SELECT 1 FROM users WHERE email = 'admin@oseor.tg'
+);
