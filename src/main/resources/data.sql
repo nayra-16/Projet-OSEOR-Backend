@@ -45,11 +45,7 @@ INSERT INTO projet (title, description, image_url) VALUES ('Complexe Industriel 
 INSERT INTO projet (title, description, image_url) VALUES ('Pont de l''Émergence', 'Ingénierie financière pour un projet d''infrastructure majeure.', 'assets/projet3.jpg');
 
 -- Insertion de l'utilisateur admin par défaut (password: admin123)
--- Le mot de passe est BCrypté pour "admin123"
+-- Hash BCrypt valide pour "admin123" : admin123 -> $2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.TVuHOnu
 INSERT INTO users (email, password, role)
-SELECT 'admin@oseor.tg',
-       '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.TVuHOnu',
-       'ADMIN'
-WHERE NOT EXISTS (
-    SELECT 1 FROM users WHERE email = 'admin@oseor.tg'
-);
+VALUES ('admin@oseor.tg', '$2a$10$8.UnVuG9HHgffUDAlk8qfOuVGkqRzgVymGe07xd00DMxs.TVuHOnu', 'ADMIN')
+ON CONFLICT (email) DO UPDATE SET password = EXCLUDED.password;

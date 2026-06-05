@@ -36,14 +36,28 @@ public class SecurityConfig {
                     )
             )
             .authorizeHttpRequests(auth -> auth
-                // ROUTES PUBLIQUES
-                .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()
+                // AUTORISER LES REQUÊTES OPTIONS (CORS PREFLIGHT)
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
+                // ACCÈS LIBRE AUX ENDPOINTS PUBLICS ET AUTHENTIFICATION
                 .requestMatchers("/api/auth/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/stats/**").permitAll()
+                
+                // RESSOURCES STATIQUES ET ERREURS
+                .requestMatchers("/assets/**", "/favicon.ico", "/error").permitAll()
 
-                // TEMPORAIRE DEV
-                .requestMatchers("/api/**").permitAll()
+                // ACCÈS PUBLIC AUX DONNÉES MÉTIERS
+                .requestMatchers(HttpMethod.GET, "/api/services/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/secteurs/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/projets/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/entreprises/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/blog/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/contact/**").permitAll()
 
+                // PROTECTION DES ENDPOINTS D'ADMINISTRATION
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
+                // TOUTES LES AUTRES ROUTES SONT SÉCURISÉES PAR JWT
                 .anyRequest().authenticated()
             )
             .sessionManagement(session ->

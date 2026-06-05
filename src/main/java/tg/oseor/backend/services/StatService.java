@@ -17,4 +17,22 @@ public class StatService {
     public List<StatDTO> getAllStats() {
         return mapper.toStatDTOList(statRepository.findAll());
     }
+
+    public StatDTO createStat(StatDTO statDTO) {
+        tg.oseor.backend.entities.Stat stat = mapper.toStatEntity(statDTO);
+        return mapper.toStatDTO(statRepository.save(stat));
+    }
+
+    public StatDTO updateStat(Long id, StatDTO statDTO) {
+        tg.oseor.backend.entities.Stat stat = statRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Stat not found"));
+        stat.setLabel(statDTO.getLabel());
+        stat.setValue(statDTO.getValue());
+        stat.setIcon(statDTO.getIcon());
+        return mapper.toStatDTO(statRepository.save(stat));
+    }
+
+    public void deleteStat(Long id) {
+        statRepository.deleteById(id);
+    }
 }

@@ -32,4 +32,26 @@ public interface OseorMapper {
     ContactDTO toContactDTO(Contact entity);
     Contact toContactEntity(ContactDTO dto);
     List<ContactDTO> toContactDTOList(List<Contact> entities);
+
+    ActualiteDTO toActualiteDTO(Actualite entity);
+    Actualite toActualiteEntity(ActualiteDTO dto);
+    List<ActualiteDTO> toActualiteDTOList(List<Actualite> entities);
+
+    OffreEmploiDTO toOffreEmploiDTO(OffreEmploi entity);
+    OffreEmploi toOffreEmploiEntity(OffreEmploiDTO dto);
+    List<OffreEmploiDTO> toOffreEmploiDTOList(List<OffreEmploi> entities);
+
+    @org.mapstruct.Mapping(source = "offre.id", target = "offreId")
+    CandidatureDTO toCandidatureDTO(Candidature entity);
+    @org.mapstruct.Mapping(source = "offreId", target = "offre.id")
+    Candidature toCandidatureEntity(CandidatureDTO dto);
+    List<CandidatureDTO> toCandidatureDTOList(List<Candidature> entities);
+
+    AppelOffreDTO toAppelOffreDTO(AppelOffre entity);
+    AppelOffre toAppelOffreEntity(AppelOffreDTO dto);
+    List<AppelOffreDTO> toAppelOffreDTOList(List<AppelOffre> entities);
+
+    SiteContentDTO toSiteContentDTO(SiteContent entity);
+    SiteContent toSiteContentEntity(SiteContentDTO dto);
+    List<SiteContentDTO> toSiteContentDTOList(List<SiteContent> entities);
 }
