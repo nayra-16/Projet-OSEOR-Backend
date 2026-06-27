@@ -23,4 +23,8 @@ public class ContactService {
     public java.util.List<ContactDTO> getAllContacts() {
         return mapper.toContactDTOList(contactRepository.findAll());
     }
+
+    public void deleteContact(Long id) {
+        contactRepository.deleteById(id);
+    }
 }
