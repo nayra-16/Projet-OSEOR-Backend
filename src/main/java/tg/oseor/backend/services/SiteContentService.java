@@ -3,6 +3,7 @@ package tg.oseor.backend.services;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tg.oseor.backend.dtos.SiteContentDTO;
+import tg.oseor.backend.entities.SiteContent;
 import tg.oseor.backend.mappers.OseorMapper;
 import tg.oseor.backend.repositories.SiteContentRepository;
 import java.util.List;

@@ -3,6 +3,7 @@ package tg.oseor.backend.services;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tg.oseor.backend.dtos.ActualiteDTO;
+import tg.oseor.backend.entities.Actualite;
 import tg.oseor.backend.mappers.OseorMapper;
 import tg.oseor.backend.repositories.ActualiteRepository;
 import java.util.List;

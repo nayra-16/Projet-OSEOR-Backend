@@ -3,6 +3,7 @@ package tg.oseor.backend.services;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tg.oseor.backend.dtos.OffreEmploiDTO;
+import tg.oseor.backend.entities.OffreEmploi;
 import tg.oseor.backend.mappers.OseorMapper;
 import tg.oseor.backend.repositories.OffreEmploiRepository;
 import java.util.List;
