@@ -12,11 +12,12 @@ import tg.oseor.backend.repositories.ContactRepository;
 public class ContactService {
     private final ContactRepository contactRepository;
     private final OseorMapper mapper;
+    private final EmailService emailService;
 
     public ContactDTO saveContact(ContactDTO contactDTO) {
         Contact contact = mapper.toContactEntity(contactDTO);
         Contact savedContact = contactRepository.save(contact);
-        // Ici on pourrait ajouter l'envoi d'email
+        emailService.sendContactNotification(mapper.toContactDTO(savedContact));
         return mapper.toContactDTO(savedContact);
     }
 

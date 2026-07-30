@@ -14,7 +14,9 @@ public class Contact {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
+    private String firstName;
     private String email;
+    private String phone;
     private String subject;
     @Column(length = 2000)
     private String message;
