@@ -25,9 +25,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
-        String path = request.getServletPath();
+        String path = request.getRequestURI();
         // Bypass le filtre pour tous les endpoints d'authentification
-        return path.startsWith("/api/auth/");
+        return path.contains("/api/auth/");
     }
 
     @Override
